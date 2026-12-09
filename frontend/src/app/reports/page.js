@@ -1,0 +1,286 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { Download, RefreshCw, ShieldAlert } from "lucide-react";
+import AppShell from "@/components/AppShell";
+import LoadingSpinner from "@/components/LoadingSpinner";
+import { useToast } from "@/components/ToastProvider";
+import { reportsApi, systemsApi } from "@/services/api";
+
+export default function ReportsPage() {
+  const toast = useToast();
+  const [analytics, setAnalytics] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [exporting, setExporting] = useState(false);
+
+  const loadAnalytics = useCallback(async () => {
+    setLoading(true);
+    try {
+      const data = await reportsApi.getAnalytics();
+      setAnalytics(data);
+    } catch (err) {
+      toast.error("Failed to load analytics", err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, [toast]);
+
+  useEffect(() => {
+    let active = true;
+    reportsApi
+      .getAnalytics()
+      .then((data) => {
+        if (active) setAnalytics(data);
+      })
+      .catch((err) => {
+        if (active) toast.error("Failed to load analytics", err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [toast]);
+
+  const handleExportCsv = async () => {
+    setExporting(true);
+    try {
+      const res = await systemsApi.list({ page_size: 100 });
+      const rows = res?.results || [];
+      const headers = [
+        "System ID",
+        "Asset Number",
+        "Computer Name",
+        "Manufacturer",
+        "Model",
+        "Serial Number",
+        "Processor",
+        "RAM",
+        "Storage",
+        "OS",
+        "OS Version",
+        "Status",
+        "Assigned Employee",
+        "Department",
+        "Office Location",
+        "Purchase Date",
+        "Warranty Expiry",
+        "Last Maintenance",
+      ];
+      const csvRows = [
+        headers.join(","),
+        ...rows.map((r) =>
+          [
+            r.system_id,
+            r.asset_number,
+            r.computer_name,
+            r.manufacturer,
+            r.model,
+            r.serial_number,
+            r.processor,
+            r.ram,
+            r.storage_capacity,
+            r.operating_system,
+            r.operating_system_version,
+            r.status,
+            r.assigned_employee_name || "",
+            r.department || "",
+            r.office_location || "",
+            r.purchase_date || "",
+            r.warranty_expiry_date || "",
+            r.last_maintenance_date || "",
+          ]
+            .map((val) => `"${String(val).replace(/"/g, '""')}"`)
+            .join(",")
+        ),
+      ];
+
+      const blob = new Blob([csvRows.join("\n")], {
+        type: "text/csv;charset=utf-8;",
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute(
+        "download",
+        `computer-inventory-${new Date().toISOString().slice(0, 10)}.csv`
+      );
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      toast.success("CSV exported", `Exported ${rows.length} computer records.`);
+    } catch (err) {
+      toast.error("Export failed", err.message);
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  return (
+    <AppShell
+      title="Reports & Analytics"
+      subtitle="Live fleet composition, warranty health, and maintenance cost insights"
+      actions={
+        <>
+          <button
+            type="button"
+            onClick={loadAnalytics}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            Refresh
+          </button>
+          <button
+            type="button"
+            disabled={exporting}
+            onClick={handleExportCsv}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+          >
+            <Download className="h-3.5 w-3.5" />
+            {exporting ? "Exporting..." : "Export Inventory CSV"}
+          </button>
+        </>
+      }
+    >
+      {loading ? (
+        <LoadingSpinner label="Generating live PostgreSQL analytics..." />
+      ) : (
+        <div className="space-y-6">
+          {/* Warranty Health */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <div className="mb-4 flex items-center gap-2">
+              <ShieldAlert className="h-5 w-5 text-blue-600" />
+              <h2 className="text-base font-semibold text-slate-900">
+                Warranty Coverage Summary
+              </h2>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+                <p className="text-xs font-medium text-emerald-700">
+                  Active (&gt;60 days)
+                </p>
+                <p className="mt-1 text-2xl font-bold text-emerald-900">
+                  {analytics?.warranty_summary?.active ?? 0}
+                </p>
+              </div>
+              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
+                <p className="text-xs font-medium text-amber-800">
+                  Expiring Soon (≤60 days)
+                </p>
+                <p className="mt-1 text-2xl font-bold text-amber-900">
+                  {analytics?.warranty_summary?.expiring_soon ?? 0}
+                </p>
+              </div>
+              <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-4">
+                <p className="text-xs font-medium text-rose-700">Expired</p>
+                <p className="mt-1 text-2xl font-bold text-rose-900">
+                  {analytics?.warranty_summary?.expired ?? 0}
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <p className="text-xs font-medium text-slate-600">
+                  Not Specified
+                </p>
+                <p className="mt-1 text-2xl font-bold text-slate-900">
+                  {analytics?.warranty_summary?.unspecified ?? 0}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {/* Manufacturer Breakdown */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+              <h3 className="text-sm font-semibold text-slate-900">
+                Hardware by Manufacturer
+              </h3>
+              <div className="mt-4 space-y-2.5 text-xs">
+                {analytics?.manufacturer_breakdown?.length ? (
+                  analytics.manufacturer_breakdown.map((item) => (
+                    <div
+                      key={item.manufacturer}
+                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"
+                    >
+                      <span className="font-medium text-slate-800">
+                        {item.manufacturer}
+                      </span>
+                      <span className="font-bold text-slate-900">
+                        {item.count}
+                      </span>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-slate-400">No manufacturer data yet.</p>
+                )}
+              </div>
+            </div>
+
+            {/* Department Allocation */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+              <h3 className="text-sm font-semibold text-slate-900">
+                Department Allocation
+              </h3>
+              <div className="mt-4 space-y-2.5 text-xs">
+                {analytics?.department_allocation?.length ? (
+                  analytics.department_allocation.map((item) => (
+                    <div
+                      key={item.department}
+                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"
+                    >
+                      <span className="font-medium text-slate-800">
+                        {item.department}
+                      </span>
+                      <span className="font-bold text-slate-900">
+                        {item.count}
+                      </span>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-slate-400">
+                    No active department allocations yet.
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Maintenance Spend */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+              <h3 className="text-sm font-semibold text-slate-900">
+                Maintenance Cost Breakdown
+              </h3>
+              <p className="mt-1 text-2xl font-bold text-slate-900">
+                $
+                {(analytics?.maintenance_summary?.total_cost ?? 0).toFixed(2)}
+              </p>
+              <p className="text-xs text-slate-500">
+                Across {analytics?.maintenance_summary?.total_records ?? 0}{" "}
+                recorded service events
+              </p>
+              <div className="mt-4 space-y-2 text-xs">
+                {analytics?.maintenance_summary?.by_type?.length ? (
+                  analytics.maintenance_summary.by_type.map((item) => (
+                    <div
+                      key={item.maintenance_type}
+                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"
+                    >
+                      <span className="font-medium text-slate-800">
+                        {item.maintenance_type} ({item.count})
+                      </span>
+                      <span className="font-bold text-slate-900">
+                        ${item.total_cost.toFixed(2)}
+                      </span>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-slate-400">No maintenance logs yet.</p>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </AppShell>
+  );
+}
