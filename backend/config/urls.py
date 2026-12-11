@@ -30,6 +30,7 @@ def root_api_info(request):
 urlpatterns = [
     path('', root_api_info, name='api-root'),
     path('admin/', admin.site.urls),
+    path('api-auth/', include('rest_framework.urls')),
     path('api/', include('accounts.urls')),
     path('api/systems/', include('systems.urls')),
     path('api/employees/', include('employees.urls')),

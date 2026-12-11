@@ -127,7 +127,7 @@ export default function ReportsPage() {
           <button
             type="button"
             onClick={loadAnalytics}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Refresh
@@ -149,41 +149,41 @@ export default function ReportsPage() {
       ) : (
         <div className="space-y-6">
           {/* Warranty Health */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-4 flex items-center gap-2">
-              <ShieldAlert className="h-5 w-5 text-blue-600" />
-              <h2 className="text-base font-semibold text-slate-900">
+              <ShieldAlert className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Warranty Coverage Summary
               </h2>
             </div>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-                <p className="text-xs font-medium text-emerald-700">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/40">
+                <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
                   Active (&gt;60 days)
                 </p>
-                <p className="mt-1 text-2xl font-bold text-emerald-900">
+                <p className="mt-1 text-2xl font-bold text-emerald-900 dark:text-emerald-100">
                   {analytics?.warranty_summary?.active ?? 0}
                 </p>
               </div>
-              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
-                <p className="text-xs font-medium text-amber-800">
+              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-800/60 dark:bg-amber-950/40">
+                <p className="text-xs font-medium text-amber-800 dark:text-amber-300">
                   Expiring Soon (≤60 days)
                 </p>
-                <p className="mt-1 text-2xl font-bold text-amber-900">
+                <p className="mt-1 text-2xl font-bold text-amber-900 dark:text-amber-100">
                   {analytics?.warranty_summary?.expiring_soon ?? 0}
                 </p>
               </div>
-              <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-4">
-                <p className="text-xs font-medium text-rose-700">Expired</p>
-                <p className="mt-1 text-2xl font-bold text-rose-900">
+              <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-4 dark:border-rose-800/60 dark:bg-rose-950/40">
+                <p className="text-xs font-medium text-rose-700 dark:text-rose-300">Expired</p>
+                <p className="mt-1 text-2xl font-bold text-rose-900 dark:text-rose-100">
                   {analytics?.warranty_summary?.expired ?? 0}
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-600">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
                   Not Specified
                 </p>
-                <p className="mt-1 text-2xl font-bold text-slate-900">
+                <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">
                   {analytics?.warranty_summary?.unspecified ?? 0}
                 </p>
               </div>
@@ -192,8 +192,8 @@ export default function ReportsPage() {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {/* Manufacturer Breakdown */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-              <h3 className="text-sm font-semibold text-slate-900">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Hardware by Manufacturer
               </h3>
               <div className="mt-4 space-y-2.5 text-xs">
@@ -201,12 +201,12 @@ export default function ReportsPage() {
                   analytics.manufacturer_breakdown.map((item) => (
                     <div
                       key={item.manufacturer}
-                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"
+                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-800/70"
                     >
-                      <span className="font-medium text-slate-800">
+                      <span className="font-medium text-slate-800 dark:text-slate-200">
                         {item.manufacturer}
                       </span>
-                      <span className="font-bold text-slate-900">
+                      <span className="font-bold text-slate-900 dark:text-slate-100">
                         {item.count}
                       </span>
                     </div>
@@ -218,8 +218,8 @@ export default function ReportsPage() {
             </div>
 
             {/* Department Allocation */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-              <h3 className="text-sm font-semibold text-slate-900">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Department Allocation
               </h3>
               <div className="mt-4 space-y-2.5 text-xs">
@@ -227,12 +227,12 @@ export default function ReportsPage() {
                   analytics.department_allocation.map((item) => (
                     <div
                       key={item.department}
-                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"
+                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-800/70"
                     >
-                      <span className="font-medium text-slate-800">
+                      <span className="font-medium text-slate-800 dark:text-slate-200">
                         {item.department}
                       </span>
-                      <span className="font-bold text-slate-900">
+                      <span className="font-bold text-slate-900 dark:text-slate-100">
                         {item.count}
                       </span>
                     </div>
@@ -246,15 +246,15 @@ export default function ReportsPage() {
             </div>
 
             {/* Maintenance Spend */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-              <h3 className="text-sm font-semibold text-slate-900">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Maintenance Cost Breakdown
               </h3>
-              <p className="mt-1 text-2xl font-bold text-slate-900">
+              <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">
                 $
                 {(analytics?.maintenance_summary?.total_cost ?? 0).toFixed(2)}
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Across {analytics?.maintenance_summary?.total_records ?? 0}{" "}
                 recorded service events
               </p>
@@ -263,12 +263,12 @@ export default function ReportsPage() {
                   analytics.maintenance_summary.by_type.map((item) => (
                     <div
                       key={item.maintenance_type}
-                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"
+                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-800/70"
                     >
-                      <span className="font-medium text-slate-800">
+                      <span className="font-medium text-slate-800 dark:text-slate-200">
                         {item.maintenance_type} ({item.count})
                       </span>
-                      <span className="font-bold text-slate-900">
+                      <span className="font-bold text-slate-900 dark:text-slate-100">
                         ${item.total_cost.toFixed(2)}
                       </span>
                     </div>

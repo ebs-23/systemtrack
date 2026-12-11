@@ -136,8 +136,8 @@ export default function EmployeesPage() {
         </button>
       }
     >
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-xs">
-        <div className="flex flex-col gap-3 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-col gap-3 border-b border-slate-200 p-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1 max-w-md">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
@@ -145,14 +145,14 @@ export default function EmployeesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by employee ID, name, email, or designation..."
-              className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2 pl-10 pr-3.5 text-sm focus:border-blue-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2 pl-10 pr-3.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
             />
           </div>
 
           <select
             value={deptFilter}
             onChange={(e) => setDeptFilter(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             <option value="">All Departments</option>
             {departments.map((d) => (
@@ -179,7 +179,7 @@ export default function EmployeesPage() {
           ) : (
             <table className="w-full min-w-[760px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
                   <th className="px-4 py-3">Employee ID</th>
                   <th className="px-4 py-3">Name</th>
                   <th className="px-4 py-3">Email Address</th>
@@ -189,29 +189,29 @@ export default function EmployeesPage() {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {employees.map((emp) => (
-                  <tr key={emp.id} className="hover:bg-slate-50/80">
-                    <td className="px-4 py-3.5 font-mono text-xs font-semibold text-slate-700">
+                  <tr key={emp.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                    <td className="px-4 py-3.5 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
                       {emp.employee_id}
                     </td>
-                    <td className="px-4 py-3.5 font-semibold text-slate-900">
+                    <td className="px-4 py-3.5 font-semibold text-slate-900 dark:text-slate-100">
                       {emp.name}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-slate-600">
+                    <td className="px-4 py-3.5 text-xs text-slate-600 dark:text-slate-400">
                       <span className="inline-flex items-center gap-1.5">
                         <Mail className="h-3.5 w-3.5 text-slate-400" />
                         {emp.email}
                       </span>
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-slate-700">
+                    <td className="px-4 py-3.5 text-xs text-slate-700 dark:text-slate-300">
                       {emp.department}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-slate-600">
+                    <td className="px-4 py-3.5 text-xs text-slate-600 dark:text-slate-400">
                       {emp.designation}
                     </td>
                     <td className="px-4 py-3.5">
-                      <span className="inline-flex rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
+                      <span className="inline-flex rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
                         {emp.active_systems_count ?? 0} active
                       </span>
                     </td>
@@ -220,7 +220,7 @@ export default function EmployeesPage() {
                         <button
                           type="button"
                           onClick={() => openEdit(emp)}
-                          className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-indigo-600"
+                          className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-indigo-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-indigo-400"
                           title="Edit employee"
                         >
                           <Edit3 className="h-4 w-4" />
@@ -228,7 +228,7 @@ export default function EmployeesPage() {
                         <button
                           type="button"
                           onClick={() => setDeleteTarget(emp)}
-                          className="rounded-lg p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600"
+                          className="rounded-lg p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
                           title="Delete employee"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -245,19 +245,19 @@ export default function EmployeesPage() {
 
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-base font-semibold text-slate-900">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+              <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 {editing ? "Edit Employee" : "Register New Employee"}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -266,7 +266,7 @@ export default function EmployeesPage() {
             <form onSubmit={handleSave} className="mt-4 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Employee ID *
                   </label>
                   <input
@@ -277,7 +277,7 @@ export default function EmployeesPage() {
                       setForm((p) => ({ ...p, employee_id: e.target.value }))
                     }
                     placeholder="EMP-1001"
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                   {getErr("employee_id") && (
                     <p className="mt-1 text-xs text-rose-600">
@@ -287,7 +287,7 @@ export default function EmployeesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Full Name *
                   </label>
                   <input
@@ -298,13 +298,13 @@ export default function EmployeesPage() {
                       setForm((p) => ({ ...p, name: e.target.value }))
                     }
                     placeholder="Alex Rivera"
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Email Address *
                 </label>
                 <input
@@ -315,7 +315,7 @@ export default function EmployeesPage() {
                     setForm((p) => ({ ...p, email: e.target.value }))
                   }
                   placeholder="alex.rivera@company.com"
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
                 {getErr("email") && (
                   <p className="mt-1 text-xs text-rose-600">{getErr("email")}</p>
@@ -324,7 +324,7 @@ export default function EmployeesPage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Department *
                   </label>
                   <input
@@ -335,11 +335,11 @@ export default function EmployeesPage() {
                       setForm((p) => ({ ...p, department: e.target.value }))
                     }
                     placeholder="Engineering"
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Designation *
                   </label>
                   <input
@@ -350,7 +350,7 @@ export default function EmployeesPage() {
                       setForm((p) => ({ ...p, designation: e.target.value }))
                     }
                     placeholder="DevOps Engineer"
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                 </div>
               </div>
@@ -359,7 +359,7 @@ export default function EmployeesPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700"
+                  className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 >
                   Cancel
                 </button>

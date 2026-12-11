@@ -200,26 +200,33 @@ export default function SystemForm({
     return Array.isArray(err) ? err[0] : String(err);
   };
 
+  const sectionClass =
+    "rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900";
+  const sectionHeaderClass =
+    "mb-5 flex items-center gap-2.5 border-b border-slate-100 pb-4 dark:border-slate-800";
+  const labelClass =
+    "block text-xs font-semibold text-slate-700 dark:text-slate-300";
+
   const inputClass = (field) =>
-    `mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+    `mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 dark:text-slate-100 dark:placeholder:text-slate-500 ${
       getError(field)
-        ? "border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-rose-200"
-        : "border-slate-300 bg-white focus:border-blue-500 focus:ring-blue-100"
+        ? "border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-rose-200 dark:border-rose-500 dark:bg-rose-950/30"
+        : "border-slate-300 bg-white focus:border-blue-500 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:focus:ring-blue-900/40"
     }`;
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Section 1: Computer Information */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="mb-5 flex items-center gap-2.5 border-b border-slate-100 pb-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="mb-5 flex items-center gap-2.5 border-b border-slate-100 pb-4 dark:border-slate-800">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
             <Cpu className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Computer Information
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Hardware specifications, unique identifiers, and operating system
             </p>
           </div>
@@ -227,7 +234,7 @@ export default function SystemForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
               System ID (Auto-Generated)
             </label>
             <input
@@ -236,12 +243,12 @@ export default function SystemForm({
               value={
                 initialSystem?.system_id || "Auto-generated on save (SYS-XXXX)"
               }
-              className="mt-1.5 w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 font-mono text-sm text-slate-600"
+              className="mt-1.5 w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 font-mono text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-400"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Asset Number <span className="text-rose-500">*</span>
             </label>
             <input
@@ -261,7 +268,7 @@ export default function SystemForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Computer Name <span className="text-rose-500">*</span>
             </label>
             <input
@@ -281,7 +288,7 @@ export default function SystemForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Manufacturer <span className="text-rose-500">*</span>
             </label>
             <input
@@ -301,7 +308,7 @@ export default function SystemForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Model <span className="text-rose-500">*</span>
             </label>
             <input
@@ -319,7 +326,7 @@ export default function SystemForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Serial Number <span className="text-rose-500">*</span>
             </label>
             <input
@@ -339,7 +346,7 @@ export default function SystemForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Processor <span className="text-rose-500">*</span>
             </label>
             <input
@@ -359,7 +366,7 @@ export default function SystemForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               RAM <span className="text-rose-500">*</span>
             </label>
             <input
@@ -377,7 +384,7 @@ export default function SystemForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Storage Capacity <span className="text-rose-500">*</span>
             </label>
             <input
@@ -397,7 +404,7 @@ export default function SystemForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Operating System <span className="text-rose-500">*</span>
             </label>
             <input
@@ -417,7 +424,7 @@ export default function SystemForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Operating System Version <span className="text-rose-500">*</span>
             </label>
             <input
@@ -439,31 +446,31 @@ export default function SystemForm({
       </section>
 
       {/* Section 2: Employee Information */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <section className={sectionClass}>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
               <UserCheck className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Employee Information
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Associate this computer with a company employee (required if
                 Assigned)
               </p>
             </div>
           </div>
 
-          <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs font-medium">
+          <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs font-medium dark:border-slate-700 dark:bg-slate-800">
             <button
               type="button"
               onClick={() => handleModeSwitch("new")}
               className={`rounded-lg px-3 py-1.5 transition-colors ${
                 employeeMode === "new"
-                  ? "bg-white text-slate-900 shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white text-slate-900 shadow-xs dark:bg-slate-700 dark:text-slate-100"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
               }`}
             >
               Enter / Register Employee
@@ -473,8 +480,8 @@ export default function SystemForm({
               onClick={() => handleModeSwitch("existing")}
               className={`rounded-lg px-3 py-1.5 transition-colors ${
                 employeeMode === "existing"
-                  ? "bg-white text-slate-900 shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white text-slate-900 shadow-xs dark:bg-slate-700 dark:text-slate-100"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
               }`}
             >
               Select Existing ({employees.length})
@@ -484,8 +491,8 @@ export default function SystemForm({
               onClick={() => handleModeSwitch("none")}
               className={`rounded-lg px-3 py-1.5 transition-colors ${
                 employeeMode === "none"
-                  ? "bg-white text-slate-900 shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white text-slate-900 shadow-xs dark:bg-slate-700 dark:text-slate-100"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
               }`}
             >
               Unassigned
@@ -495,7 +502,7 @@ export default function SystemForm({
 
         {employeeMode === "existing" && (
           <div className="mb-4">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Choose Registered Employee
             </label>
             <select
@@ -514,15 +521,15 @@ export default function SystemForm({
         )}
 
         {employeeMode === "none" ? (
-          <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
-            <Info className="h-4 w-4 text-slate-500" />
+          <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
+            <Info className="h-4 w-4 text-slate-500 dark:text-slate-400" />
             This system will be registered without an assigned employee
             (Available / Under Maintenance).
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className={labelClass}>
                 Employee Name{" "}
                 {form.status === "Assigned" && (
                   <span className="text-rose-500">*</span>
@@ -545,7 +552,7 @@ export default function SystemForm({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className={labelClass}>
                 Employee ID{" "}
                 {form.status === "Assigned" && (
                   <span className="text-rose-500">*</span>
@@ -568,7 +575,7 @@ export default function SystemForm({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className={labelClass}>
                 Email Address{" "}
                 {form.status === "Assigned" && (
                   <span className="text-rose-500">*</span>
@@ -591,7 +598,7 @@ export default function SystemForm({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className={labelClass}>
                 Department{" "}
                 {form.status === "Assigned" && (
                   <span className="text-rose-500">*</span>
@@ -614,7 +621,7 @@ export default function SystemForm({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className={labelClass}>
                 Designation{" "}
                 {form.status === "Assigned" && (
                   <span className="text-rose-500">*</span>
@@ -640,16 +647,16 @@ export default function SystemForm({
       </section>
 
       {/* Section 3: Assignment Information */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="mb-5 flex items-center gap-2.5 border-b border-slate-100 pb-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+      <section className={sectionClass}>
+        <div className={sectionHeaderClass}>
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
             <MapPin className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Assignment Information
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Current operational status, assignment date, and physical location
             </p>
           </div>
@@ -657,7 +664,7 @@ export default function SystemForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               System Status <span className="text-rose-500">*</span>
             </label>
             <select
@@ -676,7 +683,7 @@ export default function SystemForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Assigned Date
             </label>
             <input
@@ -689,7 +696,7 @@ export default function SystemForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Office Location
             </label>
             <input
@@ -703,7 +710,7 @@ export default function SystemForm({
           </div>
 
           <div className="sm:col-span-3">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Additional Remarks
             </label>
             <textarea
@@ -719,16 +726,16 @@ export default function SystemForm({
       </section>
 
       {/* Section 4: Maintenance & Warranty Information */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="mb-5 flex items-center gap-2.5 border-b border-slate-100 pb-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+      <section className={sectionClass}>
+        <div className={sectionHeaderClass}>
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400">
             <Wrench className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Maintenance & Warranty Information
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Procurement dates, warranty coverage, and last service log
             </p>
           </div>
@@ -736,7 +743,7 @@ export default function SystemForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Purchase Date
             </label>
             <input
@@ -749,7 +756,7 @@ export default function SystemForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Warranty Expiry Date
             </label>
             <input
@@ -767,7 +774,7 @@ export default function SystemForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Last Maintenance Date
             </label>
             <input
@@ -780,7 +787,7 @@ export default function SystemForm({
           </div>
 
           <div className="sm:col-span-3">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className={labelClass}>
               Maintenance Notes (Optional)
             </label>
             <input
@@ -802,7 +809,7 @@ export default function SystemForm({
             type="button"
             onClick={onCancel}
             disabled={submitting}
-            className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             Cancel
           </button>

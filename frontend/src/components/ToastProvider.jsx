@@ -36,9 +36,12 @@ export function ToastProvider({ children }) {
       >
         {toasts.map((item) => {
           const styles = {
-            success: "border-emerald-200 bg-emerald-50 text-emerald-900",
-            error: "border-rose-200 bg-rose-50 text-rose-900",
-            info: "border-blue-200 bg-blue-50 text-blue-900",
+            success:
+              "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/90 dark:text-emerald-100",
+            error:
+              "border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-800/70 dark:bg-rose-950/90 dark:text-rose-100",
+            info:
+              "border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-800/70 dark:bg-blue-950/90 dark:text-blue-100",
           }[item.type];
 
           const Icon = {

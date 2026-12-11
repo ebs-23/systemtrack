@@ -93,6 +93,8 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+LOGIN_REDIRECT_URL = '/api/dashboard/'
+LOGOUT_REDIRECT_URL = '/api-auth/login/'
 
 CORS_ALLOWED_ORIGINS = [
     origin.strip()
@@ -107,6 +109,7 @@ CORS_ALLOW_CREDENTIALS = True
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
     ),
     'DEFAULT_PERMISSION_CLASSES': (
         'accounts.permissions.IsStaffAdministrator',
