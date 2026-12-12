@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Download, RefreshCw, ShieldAlert } from "lucide-react";
 import AppShell from "@/components/AppShell";
+import FleetStatusDonut from "@/components/FleetStatusDonut";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import { useToast } from "@/components/ToastProvider";
 import { reportsApi, systemsApi } from "@/services/api";
@@ -118,6 +119,21 @@ export default function ReportsPage() {
     }
   };
 
+  const wActive = analytics?.warranty_summary?.active ?? 0;
+  const wSoon = analytics?.warranty_summary?.expiring_soon ?? 0;
+  const wExpired = analytics?.warranty_summary?.expired ?? 0;
+  const wUnspec = analytics?.warranty_summary?.unspecified ?? 0;
+  const wTotal = wActive + wSoon + wExpired + wUnspec;
+
+  const maxManufacturer = Math.max(
+    1,
+    ...(analytics?.manufacturer_breakdown || []).map((i) => i.count)
+  );
+  const maxDept = Math.max(
+    1,
+    ...(analytics?.department_allocation || []).map((i) => i.count)
+  );
+
   return (
     <AppShell
       title="Reports & Analytics"
@@ -149,42 +165,57 @@ export default function ReportsPage() {
       ) : (
         <div className="space-y-6">
           {/* Warranty Health */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <div className="mb-4 flex items-center gap-2">
-              <ShieldAlert className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                Warranty Coverage Summary
-              </h2>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+              <div className="mb-4 flex items-center gap-2">
+                <ShieldAlert className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                  Warranty Distribution
+                </h2>
+              </div>
+              <FleetStatusDonut
+                total={wTotal}
+                centerLabel="Assets"
+                segments={[
+                  { label: "Active (>60d)", value: wActive, color: "#10b981" },
+                  { label: "Expiring Soon", value: wSoon, color: "#f59e0b" },
+                  { label: "Expired", value: wExpired, color: "#ef4444" },
+                  { label: "Unspecified", value: wUnspec, color: "#94a3b8" },
+                ]}
+              />
             </div>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/40">
+
+            <div className="grid grid-cols-2 gap-4 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 lg:col-span-2 sm:grid-cols-4">
+              <div className="flex flex-col justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/40">
                 <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
                   Active (&gt;60 days)
                 </p>
-                <p className="mt-1 text-2xl font-bold text-emerald-900 dark:text-emerald-100">
-                  {analytics?.warranty_summary?.active ?? 0}
+                <p className="tabular-nums mt-2 text-3xl font-bold text-emerald-900 dark:text-emerald-100">
+                  {wActive}
                 </p>
               </div>
-              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-800/60 dark:bg-amber-950/40">
+              <div className="flex flex-col justify-between rounded-xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-800/60 dark:bg-amber-950/40">
                 <p className="text-xs font-medium text-amber-800 dark:text-amber-300">
                   Expiring Soon (≤60 days)
                 </p>
-                <p className="mt-1 text-2xl font-bold text-amber-900 dark:text-amber-100">
-                  {analytics?.warranty_summary?.expiring_soon ?? 0}
+                <p className="tabular-nums mt-2 text-3xl font-bold text-amber-900 dark:text-amber-100">
+                  {wSoon}
                 </p>
               </div>
-              <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-4 dark:border-rose-800/60 dark:bg-rose-950/40">
-                <p className="text-xs font-medium text-rose-700 dark:text-rose-300">Expired</p>
-                <p className="mt-1 text-2xl font-bold text-rose-900 dark:text-rose-100">
-                  {analytics?.warranty_summary?.expired ?? 0}
+              <div className="flex flex-col justify-between rounded-xl border border-rose-200 bg-rose-50/70 p-4 dark:border-rose-800/60 dark:bg-rose-950/40">
+                <p className="text-xs font-medium text-rose-700 dark:text-rose-300">
+                  Expired
+                </p>
+                <p className="tabular-nums mt-2 text-3xl font-bold text-rose-900 dark:text-rose-100">
+                  {wExpired}
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+              <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
                 <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
                   Not Specified
                 </p>
-                <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">
-                  {analytics?.warranty_summary?.unspecified ?? 0}
+                <p className="tabular-nums mt-2 text-3xl font-bold text-slate-900 dark:text-slate-100">
+                  {wUnspec}
                 </p>
               </div>
             </div>
@@ -192,25 +223,33 @@ export default function ReportsPage() {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {/* Manufacturer Breakdown */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Hardware by Manufacturer
               </h3>
-              <div className="mt-4 space-y-2.5 text-xs">
+              <div className="mt-4 space-y-3 text-xs">
                 {analytics?.manufacturer_breakdown?.length ? (
-                  analytics.manufacturer_breakdown.map((item) => (
-                    <div
-                      key={item.manufacturer}
-                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-800/70"
-                    >
-                      <span className="font-medium text-slate-800 dark:text-slate-200">
-                        {item.manufacturer}
-                      </span>
-                      <span className="font-bold text-slate-900 dark:text-slate-100">
-                        {item.count}
-                      </span>
-                    </div>
-                  ))
+                  analytics.manufacturer_breakdown.map((item) => {
+                    const pct = Math.round((item.count / maxManufacturer) * 100);
+                    return (
+                      <div key={item.manufacturer}>
+                        <div className="flex items-center justify-between">
+                          <span className="font-medium text-slate-800 dark:text-slate-200">
+                            {item.manufacturer}
+                          </span>
+                          <span className="tabular-nums font-bold text-slate-900 dark:text-slate-100">
+                            {item.count}
+                          </span>
+                        </div>
+                        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                          <div
+                            className="h-full rounded-full bg-blue-600 dark:bg-blue-500"
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })
                 ) : (
                   <p className="text-slate-400">No manufacturer data yet.</p>
                 )}
@@ -218,25 +257,33 @@ export default function ReportsPage() {
             </div>
 
             {/* Department Allocation */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Department Allocation
               </h3>
-              <div className="mt-4 space-y-2.5 text-xs">
+              <div className="mt-4 space-y-3 text-xs">
                 {analytics?.department_allocation?.length ? (
-                  analytics.department_allocation.map((item) => (
-                    <div
-                      key={item.department}
-                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-800/70"
-                    >
-                      <span className="font-medium text-slate-800 dark:text-slate-200">
-                        {item.department}
-                      </span>
-                      <span className="font-bold text-slate-900 dark:text-slate-100">
-                        {item.count}
-                      </span>
-                    </div>
-                  ))
+                  analytics.department_allocation.map((item) => {
+                    const pct = Math.round((item.count / maxDept) * 100);
+                    return (
+                      <div key={item.department}>
+                        <div className="flex items-center justify-between">
+                          <span className="font-medium text-slate-800 dark:text-slate-200">
+                            {item.department}
+                          </span>
+                          <span className="tabular-nums font-bold text-slate-900 dark:text-slate-100">
+                            {item.count}
+                          </span>
+                        </div>
+                        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                          <div
+                            className="h-full rounded-full bg-indigo-600 dark:bg-indigo-500"
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })
                 ) : (
                   <p className="text-slate-400">
                     No active department allocations yet.
@@ -246,11 +293,11 @@ export default function ReportsPage() {
             </div>
 
             {/* Maintenance Spend */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Maintenance Cost Breakdown
               </h3>
-              <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">
+              <p className="tabular-nums mt-1 text-3xl font-bold text-slate-900 dark:text-slate-100">
                 $
                 {(analytics?.maintenance_summary?.total_cost ?? 0).toFixed(2)}
               </p>
@@ -263,12 +310,13 @@ export default function ReportsPage() {
                   analytics.maintenance_summary.by_type.map((item) => (
                     <div
                       key={item.maintenance_type}
-                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-800/70"
+                      className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-slate-800/70"
                     >
                       <span className="font-medium text-slate-800 dark:text-slate-200">
-                        {item.maintenance_type} ({item.count})
+                        {item.maintenance_type}{" "}
+                        <span className="text-slate-400">({item.count})</span>
                       </span>
-                      <span className="font-bold text-slate-900 dark:text-slate-100">
+                      <span className="tabular-nums font-bold text-slate-900 dark:text-slate-100">
                         ${item.total_cost.toFixed(2)}
                       </span>
                     </div>

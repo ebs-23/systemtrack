@@ -176,8 +176,24 @@ class DashboardStatsView(APIView):
                 'computer_name': s.computer_name,
                 'asset_number': s.asset_number,
                 'warranty_expiry_date': s.warranty_expiry_date.isoformat(),
+                'days_remaining': (s.warranty_expiry_date - today).days,
             }
             for s in expiring_soon_qs
+        ]
+        watchlist_qs = System.objects.filter(
+            warranty_expiry_date__isnull=False,
+            warranty_expiry_date__lte=soon_cutoff,
+        ).order_by('warranty_expiry_date')[:6]
+        warranty_watchlist = [
+            {
+                'id': s.id,
+                'system_id': s.system_id,
+                'computer_name': s.computer_name,
+                'asset_number': s.asset_number,
+                'warranty_expiry_date': s.warranty_expiry_date.isoformat(),
+                'days_remaining': (s.warranty_expiry_date - today).days,
+            }
+            for s in watchlist_qs
         ]
         expired_warranties_count = System.objects.filter(
             warranty_expiry_date__lt=today
@@ -213,6 +229,7 @@ class DashboardStatsView(APIView):
                 'os_breakdown': os_breakdown,
                 'status_breakdown': status_breakdown,
                 'warranty_expiring_soon': warranty_expiring_soon,
+                'warranty_watchlist': warranty_watchlist,
                 'expired_warranties_count': expired_warranties_count,
                 'recent_systems': recent_systems,
                 'recent_maintenance': recent_maintenance,
